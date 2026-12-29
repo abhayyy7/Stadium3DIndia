@@ -1,0 +1,6 @@
+# Place 3D stadium models (.glb) here:
+# - wankhede.glb
+# - eden-gardens.glb
+# - narendra-modi.glb
+#
+# When a .glb file is absent, the app automatically generates a procedural 3D stadium from js/stadiums/*.js.

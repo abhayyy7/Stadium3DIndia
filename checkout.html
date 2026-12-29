@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Stadium3D India</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+      padding: 36px 0 56px;
+    }
+    .hold-timer-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      margin-bottom: 18px;
+    }
+    .hold-timer-value {
+      font-family: "Saira Condensed", sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .seat-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .seat-table th,
+    .seat-table td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .seat-table th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .price-summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 14.5px;
+    }
+    .price-summary-row.total {
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-strong);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main class="container">
+    <div id="checkout-banner" class="hidden" style="margin-top:20px"></div>
+
+    <div class="checkout-grid">
+      <!-- Left: Match & Seat Summary -->
+      <section class="card" style="padding:26px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+          <div>
+            <span class="badge badge-accent">Razorpay TEST Mode Checkout</span>
+            <h1 id="co-match-title" style="margin:10px 0 4px;font-family:'Saira Condensed',sans-serif;font-size:36px">Loading match…</h1>
+            <div id="co-match-meta" style="color:#94a3b8;font-size:14px"></div>
+          </div>
+          <a id="btn-back-seats" href="/matches.html" class="btn btn-ghost" style="padding:8px 14px;font-size:13px">← Change Seats</a>
+        </div>
+
+        <table class="seat-table" aria-label="Selected seats">
+          <thead>
+            <tr>
+              <th>Stand</th>
+              <th>Row / Seat</th>
+              <th>Tier</th>
+              <th style="text-align:right">Price</th>
+            </tr>
+          </thead>
+          <tbody id="co-seats-tbody"></tbody>
+        </table>
+      </section>
+
+      <!-- Right: Hold Timer & Payment -->
+      <aside class="card" style="padding:26px">
+        <div id="hold-timer-box" class="hold-timer-box hidden">
+          <div>
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#fde68a">Seats Reserved For</div>
+            <div style="font-size:12.5px;color:#cbd5e1">Complete payment before hold expires</div>
+          </div>
+          <div id="hold-timer-value" class="hold-timer-value">10:00</div>
+        </div>
+
+        <h2 style="margin:0 0 14px;font-family:'Saira Condensed',sans-serif;font-size:28px">Order Summary</h2>
+
+        <div class="price-summary-row">
+          <span>Tickets Subtotal (<span id="co-seat-count">0</span>)</span>
+          <span id="co-subtotal">₹0</span>
+        </div>
+        <div class="price-summary-row" style="color:#94a3b8">
+          <span>Convenience Fee (5%)</span>
+          <span id="co-fee">₹0</span>
+        </div>
+        <div class="price-summary-row total">
+          <span>Total Payable</span>
+          <span id="co-total">₹0</span>
+        </div>
+
+        <p style="font-size:12px;color:#94a3b8;margin:12px 0 18px">
+          Final prices are always calculated and verified on the server by our <code>create-order</code> Edge Function.
+          Seats are locked atomically in Postgres for 10 minutes.
+        </p>
+
+        <button id="btn-pay-now" type="button" class="btn btn-primary btn-full" disabled>
+          Hold Seats &amp; Pay with Razorpay
+        </button>
+
+        <button id="btn-retry-pay" type="button" class="btn btn-secondary btn-full hidden" style="margin-top:10px">
+          Re-open Razorpay Checkout
+        </button>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="/js/pages/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — Stadium3D India</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main class="container" style="padding:36px 0 56px">
+    <div class="section-header" style="margin-bottom:22px">
+      <div>
+        <h1 style="margin:0;font-family:'Saira Condensed',sans-serif;font-size:44px">Account Profile</h1>
+        <p>Manage your contact details and account password.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="align-items:start">
+      <section class="card" style="padding:28px">
+        <h2 style="margin:0 0 14px;font-family:'Saira Condensed',sans-serif;font-size:28px">Personal Details</h2>
+        <div id="profile-banner" class="hidden"></div>
+
+        <form id="profile-form" novalidate>
+          <div class="form-group">
+            <label for="prof-email">Email (verified)</label>
+            <input id="prof-email" class="form-input" type="email" disabled />
+          </div>
+          <div class="form-group">
+            <label for="prof-name">Full name</label>
+            <input id="prof-name" class="form-input" type="text" required minlength="2" maxlength="80" />
+          </div>
+          <div class="form-group">
+            <label for="prof-phone">Phone number</label>
+            <input id="prof-phone" class="form-input" type="tel" pattern="[0-9+\-\s]{10,15}" />
+          </div>
+          <button id="btn-save-profile" type="submit" class="btn btn-primary">Save Details</button>
+        </form>
+      </section>
+
+      <section class="card" style="padding:28px">
+        <h2 style="margin:0 0 14px;font-family:'Saira Condensed',sans-serif;font-size:28px">Change Password</h2>
+        <div id="pw-banner" class="hidden"></div>
+
+        <form id="password-form" novalidate>
+          <div class="form-group">
+            <label for="new-pw">New password</label>
+            <div class="password-wrap">
+              <input id="new-pw" class="form-input" type="password" required minlength="8" placeholder="At least 8 characters" />
+              <button id="toggle-new-pw" type="button" class="pw-toggle">Show</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="confirm-new-pw">Confirm new password</label>
+            <div class="password-wrap">
+              <input id="confirm-new-pw" class="form-input" type="password" required minlength="8" placeholder="Re-enter password" />
+              <button id="toggle-confirm-new-pw" type="button" class="pw-toggle">Show</button>
+            </div>
+          </div>
+          <button id="btn-update-pw" type="submit" class="btn btn-secondary">Update Password</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="/js/pages/profile.js"></script>
+</body>
+</html>

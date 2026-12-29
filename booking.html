@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stadium3D India — Interactive 3D Cricket Seat Booking &amp; Eye-View</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .back-matches-link {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+    .back-matches-link:hover { background: rgba(56, 189, 248, 0.25); }
+    .desktop-only-gate { display: none; }
+    @media (max-width: 1099px) {
+      .desktop-only-gate {
+        position: fixed; inset: 0; z-index: 9999; background: #070b14;
+        display: flex; align-items: center; justify-content: center; padding: 32px; text-align: center;
+      }
+      .desktop-gate-card {
+        max-width: 440px; background: #0f172a; border: 1px solid rgba(148,163,184,0.28);
+        border-radius: 18px; padding: 32px; color: #f8fafc;
+      }
+    }
+  </style>
+
+  <!-- Import map for Three.js ES modules -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <a href="/matches.html" class="back-matches-link">← Matches</a>
+        <img src="assets/images/logo.svg" alt="Stadium3D Logo" class="brand-logo" />
+        <div>
+          <h1>Stadium3D</h1>
+          <span class="brand-sub">India 3D Cricket Seat &amp; Eye-View Booking</span>
+        </div>
+      </div>
+
+      <nav class="stadium-switcher" aria-label="Select Major Indian Stadium">
+        <button class="stadium-tab active" data-stadium="wankhede">Wankhede</button>
+        <button class="stadium-tab" data-stadium="eden-gardens">Eden Gardens</button>
+        <button class="stadium-tab" data-stadium="narendra-modi">Narendra Modi</button>
+        <button class="stadium-tab" data-stadium="chinnaswamy">Chinnaswamy</button>
+      </nav>
+
+      <div class="topbar-meta">
+        <div class="match-pill" id="match-pill">
+          <span class="live-dot"></span>
+          <div class="match-pill-text">
+            <span id="match-title">Loading match…</span>
+            <span id="match-date" class="match-date"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace: 3D Viewport + Booking Sidebar -->
+    <main class="workspace">
+      <!-- 3D Viewport -->
+      <section class="viewport-panel" aria-label="3D Stadium View">
+        <canvas id="stadium-canvas"></canvas>
+
+        <!-- Stadium Info Overlay -->
+        <div class="hud-top-left" id="hud-stadium-info">
+          <div class="stadium-badge">
+            <div class="stadium-badge-top">
+              <h2 id="stadium-name">Wankhede Stadium</h2>
+              <span id="stadium-est" class="est-badge">Est. 1974</span>
+            </div>
+            <p id="stadium-meta">Mumbai, Maharashtra · Capacity 33,108</p>
+            <p id="stadium-desc" class="stadium-desc"></p>
+          </div>
+        </div>
+
+        <!-- Legend & Mode Overlay -->
+        <div class="hud-top-right">
+          <div class="legend-card">
+            <span class="legend-item"><i class="dot dot-available"></i>Available</span>
+            <span class="legend-item"><i class="dot dot-selected"></i>Selected</span>
+            <span class="legend-item"><i class="dot dot-booked"></i>Booked</span>
+          </div>
+          <div class="hud-actions-row">
+            <button id="btn-auto-eyeview" class="btn-toggle active" type="button" aria-pressed="true" title="Automatically fly into real-life eye-level view when clicking any seat">
+              <span class="eye-icon">👁</span> Auto Eye-View: ON
+            </button>
+            <button id="btn-reset-view" class="btn-ghost" type="button" title="Reset camera to aerial overview">
+              Reset View
+            </button>
+          </div>
+        </div>
+
+        <!-- Seat Eye-View HUD (Active when inspecting a seat's real pitch view) -->
+        <div id="eye-view-hud" class="eye-view-hud hidden" aria-live="polite">
+          <div class="eye-view-top-banner">
+            <div class="eye-badge">
+              <span class="eye-pulse"></span>
+              <span>SEAT EYE-VIEW</span>
+            </div>
+            <div class="eye-seat-title" id="eye-seat-title">Garware Pavilion · Row 1 · Seat 1</div>
+            <div class="eye-seat-price" id="eye-seat-price">₹8,500</div>
+            <button id="btn-exit-eyeview" class="btn-exit-eye" type="button">← Back to 3D Bowl</button>
+          </div>
+
+          <div class="eye-view-bottom-dock">
+            <div class="eye-telemetry">
+              <div class="telemetry-item">
+                <span class="tel-label">Pitch Distance</span>
+                <span class="tel-value" id="tel-distance">-- m</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="tel-label">Eye Elevation</span>
+                <span class="tel-value" id="tel-elevation">-- m</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="tel-label">Sightline Angle</span>
+                <span class="tel-value" id="tel-angle">--</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="tel-label">View Quality</span>
+                <span class="tel-value tel-good" id="tel-quality">Unobstructed</span>
+              </div>
+            </div>
+
+            <div class="eye-controls-row">
+              <div class="eye-nav-group">
+                <button id="btn-eye-prev-seat" class="btn-eye-nav" type="button" title="Previous seat in row">◀ Seat</button>
+                <button id="btn-eye-next-seat" class="btn-eye-nav" type="button" title="Next seat in row">Seat ▶</button>
+                <button id="btn-eye-row-down" class="btn-eye-nav" type="button" title="Move closer to boundary">Row ▼</button>
+                <button id="btn-eye-row-up" class="btn-eye-nav" type="button" title="Move higher up in stand">Row ▲</button>
+              </div>
+              <button id="btn-eye-toggle-select" class="btn-eye-select" type="button">
+                Select This Seat
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Camera Presets Bar -->
+        <div class="camera-bar" id="camera-bar">
+          <span class="camera-bar-label">Camera:</span>
+          <div id="camera-presets" class="camera-presets"></div>
+        </div>
+
+        <!-- Controls Hint -->
+        <div class="controls-hint" id="controls-hint">
+          Drag to orbit · Scroll to zoom · Right-drag to pan · Click any seat in 3D or matrix for Eye-View
+        </div>
+
+        <!-- Hover Seat Tooltip -->
+        <div id="seat-tooltip" class="seat-tooltip hidden" role="status" aria-live="polite"></div>
+
+        <!-- Loading / Fallback Banner -->
+        <div id="scene-overlay" class="scene-overlay">
+          <div class="loader-box">
+            <div class="spinner"></div>
+            <p id="scene-status-text">Initializing 3D Stadium…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking Sidebar with Stand Selector & Seat Matrix -->
+      <aside class="booking-sidebar" aria-label="Stand Matrix and Ticket Selection">
+        <div class="sidebar-scroll">
+          <!-- Stand Picker -->
+          <div class="sidebar-section">
+            <div class="section-head">
+              <h3>Stands &amp; Pricing</h3>
+              <button id="btn-clear-filter" class="link-btn hidden" type="button">Reset 3D Highlight</button>
+            </div>
+            <div id="stands-list" class="stands-list"></div>
+          </div>
+
+          <!-- Stand Seat Matrix -->
+          <div class="sidebar-section matrix-section" id="stand-matrix-section">
+            <div class="section-head">
+              <div>
+                <h3>Seat Matrix</h3>
+                <span id="matrix-stand-label" class="matrix-stand-sub">Select a seat to apply Eye-View</span>
+              </div>
+              <span id="matrix-stand-price" class="matrix-stand-price">₹8,500</span>
+            </div>
+
+            <div class="matrix-pitch-guide">▼ PITCH THIS SIDE (Row 1 closest) ▼</div>
+
+            <div id="seat-matrix-wrap" class="seat-matrix-wrap">
+              <div id="seat-matrix" class="seat-matrix" role="grid" aria-label="Stand seats matrix"></div>
+            </div>
+
+            <div class="matrix-legend">
+              <span><i class="m-dot m-avail"></i>Available</span>
+              <span><i class="m-dot m-sel"></i>Selected</span>
+              <span><i class="m-dot m-eye"></i>Eye-View</span>
+              <span><i class="m-dot m-booked"></i>Booked</span>
+            </div>
+          </div>
+
+          <!-- Selected Seats Cart -->
+          <div class="sidebar-section seats-cart-section">
+            <div class="section-head">
+              <h3>Selected Seats (<span id="selected-count">0</span>/10)</h3>
+              <button id="btn-clear-seats" class="link-btn" type="button" disabled>Clear</button>
+            </div>
+            <div id="selected-seats-list" class="selected-seats-list">
+              <div class="empty-state">
+                Click any seat in the matrix above or in the 3D bowl to preview its real pitch eye-view and add it.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="price-row">
+            <span>Tickets Subtotal</span>
+            <span id="subtotal-amount">₹0</span>
+          </div>
+          <div class="price-row muted">
+            <span>Convenience Fee (5%)</span>
+            <span id="fee-amount">₹0</span>
+          </div>
+          <div class="price-row total">
+            <span>Total Payable</span>
+            <span id="total-amount">₹0</span>
+          </div>
+
+          <div class="footer-actions">
+            <button id="btn-seat-view" class="btn-secondary" type="button" disabled>
+              👁 Preview Seat View
+            </button>
+            <button id="btn-book-now" class="btn-primary" type="button" disabled>
+              Proceed to Checkout
+            </button>
+          </div>
+          <button id="btn-reset-demo" class="reset-demo-btn" type="button">
+            Live DB Mode · Refresh Booked Seats
+          </button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Booking Confirmation Modal -->
+  <div id="booking-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-badge">✓</div>
+      <h2 id="modal-title">Booking Confirmed!</h2>
+      <p id="modal-subtitle" class="modal-subtitle"></p>
+      <div id="modal-summary" class="modal-summary"></div>
+      <button id="btn-close-modal" class="btn-primary modal-close-btn" type="button">Done</button>
+    </div>
+  </div>
+
+  <div class="desktop-only-gate" role="alert">
+    <div class="desktop-gate-card">
+      <img src="assets/images/logo.svg" alt="Stadium3D India Logo" style="width:48px;height:48px;margin-bottom:12px" />
+      <h2 style="margin:0 0 8px;font-family:'Saira Condensed',sans-serif;font-size:28px">Please open on a laptop or desktop</h2>
+      <p style="margin:0;color:#94a3b8;font-size:14px">Stadium3D India's 3D stadium viewer is designed for screens 1280px wide and above.</p>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Stadium3D India</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg" />
+  <link rel="stylesheet" href="/css/theme.css" />
+</head>
+<body>
+  <div id="site-navbar"></div>
+  <main class="container" style="padding:44px 0 60px;max-width:900px">
+    <h1 style="font-family:'Saira Condensed',sans-serif;font-size:44px;margin:0 0 12px">Privacy Policy</h1>
+    <div class="card" style="padding:28px;color:#cbd5e1">
+      <p><strong>Data We Collect:</strong> Your name, verified email address, phone number, and booking history are stored securely in Supabase Postgres with strict Row Level Security (RLS).</p>
+      <p><strong>Access Control:</strong> Users can only view their own bookings and payments. Public visitors viewing the 3D stadium only see anonymous occupied seat coordinates (<code>match_id, seat_id</code>).</p>
+      <p><strong>Emails &amp; Payments:</strong> Transactional verification, welcome, and invoice emails are delivered via Brevo. Test payments are processed via Razorpay without storing raw card details.</p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module">import { initNavbar, initFooter } from '/js/ui.js'; initNavbar(''); initFooter();</script>
+</body>
+</html>

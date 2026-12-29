@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — Stadium3D India</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main class="auth-page">
+    <section class="auth-card" style="text-align:center">
+      <div style="font-family:'Saira Condensed',sans-serif;font-size:88px;font-weight:700;color:#f59e0b;line-height:0.9">404</div>
+      <h1 style="margin-top:10px">Hit out of the stadium!</h1>
+      <p class="auth-subtitle">The page you are looking for does not exist or has been moved.</p>
+      <div style="display:flex;gap:12px;justify-content:center">
+        <a href="/index.html" class="btn btn-primary">Go Home</a>
+        <a href="/matches.html" class="btn btn-secondary">Browse Matches</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module">
+    import { initNavbar, initFooter } from '/js/ui.js';
+    initNavbar('');
+    initFooter();
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings — Stadium3D India</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <style>
+    .tabs-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #e0f2fe;
+    }
+    .booking-row-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-strong);
+      border-radius: 15px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 1.5fr 0.7fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+    .booking-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 195px;
+    }
+  </style>
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main class="container" style="padding:36px 0 56px">
+    <div id="bookings-banner" class="hidden"></div>
+
+    <div class="section-header" style="margin-bottom:18px">
+      <div>
+        <h1 style="margin:0;font-family:'Saira Condensed',sans-serif;font-size:44px">My Bookings</h1>
+        <p>Download PDF invoices and QR e-tickets for your confirmed matches.</p>
+      </div>
+      <a href="/matches.html" class="btn btn-primary">Book Another Match</a>
+    </div>
+
+    <div class="tabs-row" role="tablist">
+      <button id="tab-upcoming" class="tab-btn active" type="button" role="tab" aria-selected="true">Upcoming</button>
+      <button id="tab-past" class="tab-btn" type="button" role="tab" aria-selected="false">Past &amp; Other</button>
+    </div>
+
+    <div id="bookings-list"></div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="/js/pages/my-bookings.js"></script>
+</body>
+</html>

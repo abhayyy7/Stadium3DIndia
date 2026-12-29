@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upcoming Matches — Stadium3D India</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <style>
+    .filters-bar {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 0.9fr auto;
+      gap: 12px;
+      align-items: end;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+    .filter-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .match-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .match-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main class="container" style="padding:36px 0 48px">
+    <div id="setup-notice-mount"></div>
+
+    <div class="section-header" style="margin-bottom:20px">
+      <div>
+        <h1 style="margin:0;font-family:'Saira Condensed',sans-serif;font-size:44px">Upcoming Matches</h1>
+        <p>Filter by city, stadium, or date and launch the live 3D seat &amp; Eye-View selector.</p>
+      </div>
+      <div id="matches-count" style="font-size:13.5px;color:#94a3b8"></div>
+    </div>
+
+    <section class="filters-bar" aria-label="Match filters">
+      <div>
+        <label class="filter-label" for="filter-search">Search match or team</label>
+        <input id="filter-search" class="form-input" type="search" placeholder="e.g. Mumbai, Chennai, Final…" />
+      </div>
+      <div>
+        <label class="filter-label" for="filter-city">City</label>
+        <select id="filter-city" class="form-input">
+          <option value="">All cities</option>
+        </select>
+      </div>
+      <div>
+        <label class="filter-label" for="filter-stadium">Stadium</label>
+        <select id="filter-stadium" class="form-input">
+          <option value="">All 4 stadiums</option>
+        </select>
+      </div>
+      <div>
+        <label class="filter-label" for="filter-date">Date</label>
+        <input id="filter-date" class="form-input" type="date" />
+      </div>
+      <button id="btn-clear-filters" type="button" class="btn btn-ghost" style="padding:11px 16px">Clear</button>
+    </section>
+
+    <div id="matches-status" class="hidden"></div>
+    <div id="matches-grid" class="grid-2"></div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="/js/pages/matches.js"></script>
+</body>
+</html>
