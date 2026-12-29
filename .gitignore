@@ -12,6 +12,8 @@ build/
 # Environment & local config
 .env
 .env.local
+.env.example
+SETUP_GUIDE.md
 
 # OS & editor files
 .DS_Store
