@@ -7,8 +7,8 @@
  */
 export const CONFIG = {
   // Replace with your Supabase project URL & publishable (anon) key
-  SUPABASE_URL: 'https://YOUR_PROJECT_REF.supabase.co',
-  SUPABASE_PUBLISHABLE_KEY: 'YOUR_SUPABASE_PUBLISHABLE_ANON_KEY',
+  SUPABASE_URL: 'https://esbwkbuhzfkfoplzhlvc.supabase.co',
+  SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_0hJrExgfpykjp7Lu-OucaQ_IqxLzHDD',
 
   // Razorpay TEST mode key id (public)
   RAZORPAY_KEY_ID: 'rzp_test_YOUR_KEY_ID',
